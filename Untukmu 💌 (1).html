@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untukmu 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffe9ef;--bg2:#ffd0dc;--ink:#5a1f33;--soft:#8a4a60;--card:#fffafb;--accent:#e0446e;--accent2:#c2325a;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1020;--bg2:#4a1832;--ink:#ffe3ec;--soft:#f0b3c7;--card:#3a1629;--accent:#ff6f99;--accent2:#ff8fb0;--on:#2a1020}}
+:root[data-theme="dark"]{--bg1:#2a1020;--bg2:#4a1832;--ink:#ffe3ec;--soft:#f0b3c7;--card:#3a1629;--accent:#ff6f99;--accent2:#ff8fb0;--on:#2a1020}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Lora',Georgia,serif;overflow:hidden;position:relative}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.f{position:absolute;bottom:-40px;opacity:.5;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+#lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:5;display:flex;gap:4px;background:var(--card);border-radius:99px;padding:4px;box-shadow:0 2px 10px #0002}
+#lang button{border:0;background:none;color:var(--soft);padding:6px 12px;border-radius:99px;font:600 13px system-ui,sans-serif;cursor:pointer}
+#lang button.on{background:var(--accent);color:var(--on)}
+main{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+#heartWrap{text-align:center;cursor:pointer;transition:transform .8s,opacity .8s}
+#heartWrap.go{transform:scale(6);opacity:0;pointer-events:none}
+#heart{width:min(62vw,260px);animation:beat 1.4s infinite;filter:drop-shadow(0 10px 20px #e0446e66)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+#hint{font-family:'Caveat',cursive,sans-serif;font-size:30px;margin-top:18px;color:var(--accent2)}
+#card{display:none;width:100%;max-width:440px;background:var(--card);border-radius:22px;padding:34px 26px 26px;text-align:center;box-shadow:0 20px 50px #c2325a33;animation:pop .8s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.3) translateY(60px);opacity:0}}
+#txt{min-height:170px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1.6;transition:opacity .35s,transform .35s}
+#txt.out{opacity:0;transform:translateY(8px)}
+#txt.big{font-family:'Caveat',cursive,sans-serif;font-size:40px;line-height:1.2;color:var(--accent2);font-weight:700}
+#dots{display:flex;gap:7px;justify-content:center;margin:10px 0 18px}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--soft);opacity:.3}
+#dots i.on{background:var(--accent);opacity:1}
+.btn{border:0;background:var(--accent);color:var(--on);font:600 16px system-ui,sans-serif;padding:13px 28px;border-radius:99px;cursor:pointer;box-shadow:0 6px 16px #e0446e55}
+.btn.alt{background:none;color:var(--soft);box-shadow:none;border:1.5px solid var(--soft)}
+#acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#card{max-height:100%;overflow:auto}
+.gt{font-family:'Caveat',cursive,sans-serif;font-size:30px;color:var(--accent2);margin-bottom:12px;font-weight:700}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{border:0;border-radius:16px;min-height:96px;padding:10px;background:var(--bg2);color:var(--ink);cursor:pointer;font:14px/1.4 'Lora',Georgia,serif;transition:transform .2s,background .3s}
+.gc:active{transform:scale(.95)}
+.gc.op{background:var(--bg1);cursor:default;animation:pop .5s}
+.gf{font-size:36px;display:inline-block;animation:beat 1.6s infinite}
+.hid{display:none!important}
+#love{display:none;text-align:center;font-family:'Caveat',cursive,sans-serif;font-weight:700;font-size:clamp(48px,15vw,84px);line-height:1.1;color:var(--accent2);animation:pop 1s cubic-bezier(.2,1.3,.4,1);transition:opacity .6s}
+#love.out{opacity:0}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="lang"><button id="bId" class="on">ID</button><button id="bEn">EN</button></div>
+<main>
+  <div id="heartWrap">
+    <svg id="heart" viewBox="0 0 100 90"><path d="M50 86C20 62 4 46 4 28 4 14 14 5 27 5c10 0 19 6 23 14C54 11 63 5 73 5c13 0 23 9 23 23 0 18-16 34-46 58z" fill="#e0446e"/><path d="M20 22c2-6 8-10 14-10" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <div id="hint"></div>
+  </div>
+  <div id="love"></div>
+  <section id="card">
+    <div id="txt"></div>
+    <div id="dots"></div>
+    <div id="acts"></div>
+  </section>
+</main>
+<script>
+const T={
+id:{hint:"pencet hatinya 💗",next:"Lanjut",yes:"Iya, mau 💖",think:"Aku butuh waktu dulu",
+pages:[
+"Hei kamu.\nAku tahu hari ini aku bikin kamu nangis, dan itu hal yang paling nggak pengen aku lakuin. Aku ikut sedih. Maaf ya kalau caraku bikin kamu ngerasa berat.",
+"Aku ngomong gitu bukan karena pengen jauh dari kamu. Justru karena kamu tuh tempat ternyamanku, lebih dari sekadar temen.",
+"Yang aku rasain ke kamu tuh beneran cinta.\nJujur aku takut. Takut kehilangan kamu, takut ini nggak berhasil.",
+"Tapi despite everything, aku pengen nyoba sama kamu. Mungkin itu serunya cinta: tetep berani, walau nggak ada jaminan.",
+"Aku sayang banget sama kamu. 🤍"],
+ask:"Can you be mine?",
+yesMsg:"Makasih ya udah milih aku.\nAku janji bakal terus belajar jagain kamu. 💞",
+thinkMsg:"Hehe becanda ya 😆 Aku nggak maksa kok, pelan-pelan aja.\nApa pun jawabanmu, kamu tetep berharga banget buat aku. 🤍"},
+en:{hint:"tap my heart 💗",next:"Next",yes:"Yes, I will 💖",think:"I need some time",
+pages:[
+"Hey you.\nI know I made you cry today, and that’s the last thing I wanted. It honestly hurt me too. I’m sorry if how I said it felt like a lot.",
+"I didn’t say it to push you away. It’s because you’re my safe place, way more than just a friend.",
+"What I feel for you is real love.\nAnd honestly? I’m scared. Scared of losing you, scared it won’t work out.",
+"But despite everything, I wanna try this with you. Maybe that’s the beauty of love: being brave with no guarantees.",
+"I care about you sooo much. 🤍"],
+ask:"Can you be mine?",
+yesMsg:"Thanks for choosing me.\nI promise I’ll keep working on being better for you. 💞",
+thinkMsg:"Haha just kidding 😆 I’m not pushing, take all the time you need.\nWhatever your answer is, you’re still really special to me. 🤍"}};
+const K={id:{t1:"Kenalan lebih dalam sama aku yuk. Pencet satu-satu 🤍",t2:"Yang aku suka dari kamu ✨",
+know:[["🤍","Aku masih belum jago ngatur perasaanku, dan aku sering ngambek. Aku sadar itu bisa bikin kamu capek."],["🫶","Kalau aku peduli, aku bakal jujur, walau kadang nggak enak didenger."],["🌧️","Aku lagi belajar tarik napas dulu sebelum ngomong, biar nggak nyakitin kamu."],["🌱","Aku pengen terus belajar jadi lebih lembut buat kamu."]],
+like:[["😊","Sama kamu, aku ngerasa aman jadi diri sendiri."],["🌷","Kamu tulus dan hangat sama orang-orang di sekitarmu."],["😂","Ketawa kamu, dan adanya kamu aja, bikin hari aku jadi lebih bahagia."],["🕊️","Kamu tempat pulangku, pas hari lagi baik atau lagi buruk."]]},
+en:{t1:"Get to know me better. Tap each one 🤍",t2:"What I like about you ✨",
+know:[["🤍","I’m still not great at handling my feelings, and I sulk a lot. I know that can be exhausting."],["🫶","When I care, I’ll be honest, even if it’s not easy to hear."],["🌧️","I’m learning to take a breath before I talk, so I don’t hurt you."],["🌱","I wanna keep learning to be softer with you."]],
+like:[["😊","I feel safe being myself with you."],["🌷","You’re genuine and warm to everyone around you."],["😂","Your laugh, and just having you around, makes my day so much happier."],["🕊️","You’re my home, on good days and bad ones."]]}};
+function dd(n,a){for(let i=0;i<n+3;i++)dots.innerHTML+=`<i class="${i==a?"on":""}"></i>`}
+function grid(items,title){const d=document.createElement("div");d.style.width="100%";const h=document.createElement("div");h.textContent=title;h.className="gt";d.appendChild(h);const g=document.createElement("div");g.className="gg";items.forEach(([e,x])=>{const b=document.createElement("button");b.className="gc";b.innerHTML="<span class='gf'>"+e+"</span>";b.onclick=()=>{if(b.classList.contains("op"))return;b.classList.add("op");b.textContent=x;heart(Math.random()*innerWidth,-20,22,4)};g.appendChild(b)});d.appendChild(g);return d}
+const O={id:["⚠️ Error 404: pilihan ini nggak ditemukan. Pasti kamu salah klik deh 😝","Hei, aku sayang kamu, cantikkk 🥰","Hmm, tombolnya kayaknya lagi rusak. Coba lagi ya 🔧","Eh eh, kamu lucu banget kalau pura-pura mikir 🤭","Loading jawaban… 99%… tetep keluarnya 'aku sayang kamu' 💗","Pilihan ini lagi cuti. Silakan pilih yang satunya 💖","Kamu tadi mau klik yang mana? Aku nggak liat 🙈","Sistem mendeteksi: pipi kamu lagi merah 😳","Jawabannya nggak valid. Coba dengerin hatimu dulu 💞","Aku bakal nanya terus sampai kamu bilang iya, hehe 🥹"],en:["⚠️ Error 404: that option wasn’t found. You must have misclicked 😝","Hey, I love you, beautifulll 🥰","The button seems broken. Try again 🔧","You’re so cute pretending to think 🤭","Loading your answer… 99%… still says 'I love you' 💗","This option is on vacation. Please pick the other one 💖","Which one did you click? I wasn’t looking 🙈","System detected: your cheeks are red 😳","Invalid answer. Try listening to your heart first 💞","I’ll keep asking until you say yes, hehe 🥹"]};
+let L="id",step=0,done=null,oops=null,tc=0;
+const $=id=>document.getElementById(id);
+const txt=$("txt"),acts=$("acts"),dots=$("dots");
+function setLang(l){L=l;$("bId").classList.toggle("on",l=="id");$("bEn").classList.toggle("on",l=="en");document.documentElement.lang=l;$("hint").textContent=T[l].hint;if($("card").style.display=="block")render(false)}
+$("bId").onclick=()=>setLang("id");$("bEn").onclick=()=>setLang("en");
+function heart(x,y,s,d){const e=document.createElement("span");e.className="f";e.textContent=["💗","💖","🤍","💞","💕"][Math.random()*5|0];e.style.cssText=`left:${x}px;font-size:${s}px;animation-duration:${d}s;`+(y!=null?`bottom:${y}px`:"");$("bg").appendChild(e);setTimeout(()=>e.remove(),d*1000)}
+setInterval(()=>heart(Math.random()*innerWidth,null,14+Math.random()*22,7+Math.random()*6),600);
+function burst(){for(let i=0;i<40;i++)setTimeout(()=>heart(Math.random()*innerWidth,-20,18+Math.random()*30,3+Math.random()*3),i*60)}
+$("heartWrap").onclick=()=>{$("heartWrap").classList.add("go");burst();setTimeout(()=>{$("heartWrap").style.display="none";const lv=$("love");lv.textContent=L=="id"?"Aku sayang kamu 💗":"I love you 💗";lv.style.display="block";burst();setTimeout(()=>lv.classList.add("out"),2300);setTimeout(()=>{lv.style.display="none";$("card").style.display="block";render(false)},2900)},650)};
+function btn(t,c,f){const b=document.createElement("button");b.className="btn "+c;b.textContent=t;b.onclick=f;acts.appendChild(b)}
+function render(anim=true){
+  const t=T[L],n=t.pages.length,k=K[L];let s,big=false;
+  acts.innerHTML="";dots.innerHTML="";
+  if(oops){s=oops;big=true;dd(n,n+2);setTimeout(()=>{oops=null;render()},2600)}
+  else if(done){s=t[done+"Msg"];big=false}
+  else if(step<n){s=t.pages[step];dd(n,step);btn(t.next,"",()=>{step++;render()})}
+  else if(step<n+2){const q=step==n;s=grid(q?k.know:k.like,q?k.t1:k.t2);dd(n,step);btn(t.next,"",()=>{step++;render()})}
+  else{s=t.ask;big=true;dd(n,n+2);btn(t.yes,"",()=>{done="yes";burst();setTimeout(burst,900);render()});btn(t.think,"alt",()=>{oops=O[L][tc++%O[L].length];render()})}
+  const put=()=>{if(typeof s=="object"){txt.innerHTML="";txt.appendChild(s);txt.classList.remove("big","out");return}txt.textContent=s;txt.style.whiteSpace="pre-line";txt.classList.toggle("big",big);txt.classList.remove("out")};
+  if(anim){txt.classList.add("out");setTimeout(put,330)}else put();
+}
+setLang("id");
+</script>
+</body>
+</html>
